@@ -223,11 +223,11 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 .btn.x:active{box-shadow:0 1px 0 #000}
 .btn.x .xm{font-family:Arial,Helvetica,sans-serif;font-weight:900;margin-right:6px}
 #sc-free.done .x-free{display:flex;align-items:center;justify-content:center;animation:fadeup .4s .2s both}
-.x-free{display:none}
+.btn.x.x-free{display:none}
 #shareOv{z-index:55}
 #shareOv .card{padding:16px 16px 14px;max-height:100%;overflow:auto}
 #shareOv h2{font-size:20px;margin-bottom:8px}
-.sh-img{display:block;width:100%;max-height:38dvh;object-fit:contain;border-radius:10px;background:#efe2c8;min-height:120px;box-shadow:0 2px 8px rgba(80,40,10,.2)}
+.sh-img{display:block;width:100%;max-height:38dvh;object-fit:contain;border-radius:10px;background:#efe2c8;min-height:120px;box-shadow:0 2px 8px rgba(80,40,10,.2);-webkit-touch-callout:default;user-select:auto;-webkit-user-select:auto}
 .sh-text{margin:10px 0 2px;padding:8px 10px;border-radius:10px;background:#fff;border:1.5px dashed rgba(163,38,42,.35);font-size:13px;font-weight:700;text-align:left;white-space:pre-wrap;line-height:1.5}
 .sh-row{display:flex;gap:8px}
 .sh-row .btn{font-size:14px;height:46px}
@@ -236,6 +236,108 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
   .screen{gap:6px;padding-top:calc(14px + env(safe-area-inset-top))}
   .btn{height:48px}
   .hint{display:none}
+}
+/* 限定の仕入れ */
+.special-link{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;flex:none;
+  padding:4px 16px 4px 11px;margin-bottom:clamp(3px,1.5vh,16px);background:#fff9eb;color:#902422;
+  border:1.5px solid #c29145;border-radius:36px;font-size:15px;font-weight:900;box-shadow:0 2px 0 #d4aa66}
+.special-link .mini-food{display:flex;margin-right:4px}
+.mini-food svg{width:35px;height:35px;margin-right:-9px;filter:drop-shadow(0 1px 1px #82452855)}
+.special-link b{font-size:13px;color:#fff9e6;background:#a42727;border-radius:25px;padding:2px 9px}
+.special-link::after{content:"›";font-size:22px;line-height:1}
+.shelf-nav{display:flex;gap:7px;align-items:stretch}
+.shelf-nav button{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;
+  border-radius:13px 13px 6px 6px;background:#fff9ef;color:#892926;
+  border:1.5px solid #cb9760;font-size:15px;font-weight:900;letter-spacing:.03em}
+.shelf-nav button[aria-pressed=true]{background:#a3262a;color:#fff7df;border-color:#8e2021;
+  box-shadow:inset 0 0 0 2px #a3262a,inset 0 0 0 3px #ebbe70}
+.shelf-nav small{font-size:12px;background:#eac47c;color:#692d15;padding:0 7px;border-radius:15px}
+.shelf-nav svg{width:16px;height:16px}
+.shelf.special{background:linear-gradient(#a83528,#862324);border-color:#70231d}
+.special .cell{background:linear-gradient(#fff9e8,#ffedba);border-color:#dcaa59}
+.cell.special-item svg{height:0;flex:1 1 auto;max-width:90%;filter:drop-shadow(0 2px 0 #ac5e3026)}
+.special-item.locked{background:linear-gradient(#f8edd1,#f9dfb4)}
+.cell .lock-mark{position:absolute;right:2px;top:2px;border-radius:50%;display:grid;place-items:center;
+  width:19px;height:19px;color:#fff5dc;background:#97382a;box-shadow:0 0 0 1px #fff7e3}
+.cell .lock-mark svg{width:13px;height:13px;filter:none}
+.special-item span{font-size:clamp(10px,3.12vw,13px)}
+.cell[data-id="cheese"] span{font-size:clamp(9px,2.72vw,12px);letter-spacing:-.05em}
+.sh-text{overflow-wrap:anywhere}
+#shelfHint{line-height:1.4;min-height:17px}
+#sc-free .bottom{max-height:360px}
+#sc-free.done .bottom{max-height:0;visibility:hidden}
+#openOv .stock{font-weight:700;font-size:13px;color:var(--red);margin:0}
+#openOv .card,#resultOv .card{max-height:100%;overflow:auto}
+.tk-it.long em{font-size:9px;letter-spacing:-.06em}
+.tk-items:has(.tk-it:nth-child(4)) .tk-it svg{width:clamp(30px,9.4vw,46px)}
+/* 具材のポスターと店内CM */
+#rewardOv{z-index:56;padding:23px 20px;overflow:auto;background:#3b150e96}
+.reward-card{position:relative;overflow:auto;max-height:100%;max-width:354px;padding:13px 17px 18px;
+  border-radius:22px;background:radial-gradient(#cc87251c 1px,transparent 1.2px) 0 0/8px 8px,#fff6dc}
+.reward-card .reward-top{display:flex;align-items:center;justify-content:space-between;gap:4px;
+  color:var(--red);font-weight:900;font-size:13px;letter-spacing:.05em}
+.reward-top span{display:flex;align-items:center;gap:5px}
+.reward-top span::before{content:"";width:7px;height:7px;background:var(--red);transform:rotate(45deg)}
+#rewardClose{color:#7e3725;border:1px solid #dfbd83;background:#fff9ec;padding:4px 12px;
+  border-radius:22px;min-height:39px;font-size:13px;font-weight:700}
+.poster{position:relative;isolation:isolate;margin:8px auto 13px;width:100%;
+  height:clamp(158px,31dvh,263px);overflow:hidden;border:2px solid #7d1d20;border-radius:80px 80px 14px 14px;
+  background:#af2926;box-shadow:0 0 0 2px #ffdf8c,0 0 0 3px #c28c42}
+.poster::before{content:"";position:absolute;inset:-60%;z-index:-2;
+  background:repeating-conic-gradient(from -6deg,#f586421f 0 12deg,transparent 12deg 24deg)}
+.poster::after{content:"";position:absolute;inset:5px;border:1px solid #ffe19988;border-radius:inherit;pointer-events:none}
+.poster-disc{position:absolute;left:50%;top:49%;transform:translate(-50%,-50%);height:75%;aspect-ratio:1;
+  border-radius:50%;background:linear-gradient(#fff4c8,#ffcf74);z-index:-1;
+  box-shadow:0 0 0 4px #a3262a,0 0 0 5px #ffdc82}
+.poster .lan{position:absolute;top:-3px;left:16%;height:26%;width:11%;filter:drop-shadow(0 0 1px #ffde8b)}
+.poster .lan.r{left:auto;right:16%}
+.poster .glint{position:absolute;top:38%;left:9%;font-size:27px;color:#ffedaa}
+.poster .glint.right{top:56%;left:auto;right:9%;font-size:20px}
+.hero-food{position:absolute;left:21%;top:15%;width:58%;height:67%;z-index:1;
+  filter:drop-shadow(0 5px 2px #76210638)}
+.hero-food svg,.recipe svg{width:100%;height:100%;overflow:visible}
+.recipe{display:flex;justify-content:center;align-items:center;gap:4px;position:absolute;inset:auto 0 8%;height:26%;opacity:0}
+.recipe svg{width:24%;filter:drop-shadow(0 3px 1px #70230f99)}
+.recipe b{font-size:20px;color:#902623}
+.poster-label{position:absolute;bottom:6%;left:50%;translate:-50% 0;z-index:2;background:#fff0c5;
+  color:#8b261b;font-size:14px;font-weight:900;letter-spacing:.06em;border:1px solid #7d231c;
+  padding:3px 14px 4px;box-shadow:0 0 0 2px #e3ad59;border-radius:20px;white-space:nowrap}
+.reward-card h2{font-size:clamp(23px,4.5dvh,30px);margin:0 0 5px}
+.reward-card p{margin:2px 0;font-size:14px;font-weight:700;line-height:1.55}
+.reward-card #rewardInfo{font-size:12px;color:var(--ink2)}
+.reward-card .btn{font-size:17px;height:51px;margin-top:13px}
+.reward-card [hidden]{display:none!important}
+.watch-progress{margin-top:13px;background:#ead3aa;border-radius:8px;height:8px;overflow:hidden}
+.watch-progress div{background:linear-gradient(90deg,#ae2126,#ed952b);height:100%;transform-origin:left;transform:scaleX(0)}
+.playing .poster::before{animation:turn 24s linear infinite}
+.playing .glint,.won .glint{animation:glow .85s ease-in-out infinite alternate}
+.playing .glint.right{animation-delay:-.45s}
+.playing .hero-food{animation:arrival .68s cubic-bezier(.18,1.55,.4,1) both,hover 1.6s .68s ease-in-out infinite alternate}
+.playing .poster.pair .hero-food{top:3%;height:56%;transition:height .5s,top .5s}
+.poster.pair .poster-label{visibility:hidden}
+.poster.pair .recipe{animation:fadeup .42s ease both}
+.won .poster-label{animation:stamp .48s both}
+.won .poster{background:#237054;border-color:#0e5239}
+.won .poster-disc{box-shadow:0 0 0 4px #237054,0 0 0 5px #ffdc82}
+@keyframes turn{to{rotate:360deg}}
+@keyframes glow{to{scale:.55;rotate:20deg}}
+@keyframes arrival{from{transform:translateY(-105%) rotate(-16deg) scale(.5)}to{transform:none}}
+@keyframes hover{to{translate:0 5%;rotate:5deg}}
+@media(max-height:690px){
+  .mode{padding:8px 12px}.modes{gap:10px}
+  .special-link{margin:0;min-height:44px}.special-link .mini-food svg{width:30px;height:30px}
+  .reward-card h2{font-size:22px}.reward-card p{font-size:13px}
+  .shelf-nav button{min-height:39px}
+}
+@media(max-width:365px){
+  .cell span{font-size:10.5px}.cell[data-id="cheese"] span{font-size:9px;letter-spacing:-.06em;transform:scaleX(.88)}
+  .banner{padding-inline:12px}.mode b{font-size:18px}.mode small{font-size:11px}
+  .shelf-nav button{font-size:13px}.tk-it svg{width:32px;height:32px}.tk-it b{font-size:18px}
+  .tk-it.long em{font-size:8px}.tk-it{gap:0}.tk-items{gap:1px}
+}
+@media(prefers-reduced-motion:reduce){
+  .reward-card,.reward-card *,.reward-card .poster::before{animation:none!important;transition:none!important}
+  .poster.pair .recipe{opacity:1}
 }
 </style>
 </head>
@@ -254,6 +356,9 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
       <svg class="lan r" viewBox="0 0 24 46"><use href="#lantern"/></svg>
     </div>
     <div class="bowl-wrap t-bowl"><div class="bowl hot" id="titleBowl"></div></div>
+    <button class="special-link" id="specialLink">
+      <span class="mini-food" aria-hidden="true"></span><span id="stockLinkText">限定具材を集める</span><b id="titleStock">0/8</b>
+    </button>
     <div class="modes">
       <button class="mode" data-go="free">
         <svg viewBox="-50 -50 100 100"><use href="#f-bokchoy" x="-50" y="-50" width="100" height="100"/></svg>
@@ -285,7 +390,13 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
       <div class="done-cap">いただきます！</div>
     </div>
     <div class="bottom">
-      <p class="hint">棚をタップで具材を追加　・　器の具材はドラッグで移動</p>
+      <p class="hint" id="shelfHint" aria-live="polite"></p>
+      <div class="shelf-nav" role="group" aria-label="具材棚を切り替え">
+        <button id="classicTab" aria-pressed="true" aria-controls="freeShelf">定番具材</button>
+        <button id="specialTab" aria-pressed="false" aria-controls="freeShelf">
+          <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0"/></svg>限定具材 <small id="freeStock">0/8</small>
+        </button>
+      </div>
       <div class="shelf" id="freeShelf"></div>
       <div class="ctrls">
         <button class="btn sub" id="freeUndo">ひとつ戻す</button>
@@ -334,6 +445,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
           <li>営業時間は60秒。何杯提供できるかな？</li>
         </ul>
         <p class="best">自己ベスト <b id="oBest">0</b> 杯</p>
+        <p class="stock" id="orderStock"></p>
         <button class="btn main" id="openBtn">開店！</button>
         <button class="btn sub" data-home>タイトルへ</button>
       </div>
@@ -352,6 +464,30 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
     </div>
   </section>
 
+  <div class="overlay" id="rewardOv" role="dialog" aria-labelledby="rewardTitle" aria-modal="true">
+    <div class="card reward-card">
+      <div class="reward-top">
+        <span id="rewardLabel"></span>
+        <button id="rewardClose">閉じる</button>
+      </div>
+      <div class="poster" aria-hidden="true">
+        <i class="poster-disc"></i>
+        <svg class="lan" viewBox="0 0 24 46"><use href="#lantern"/></svg>
+        <svg class="lan r" viewBox="0 0 24 46"><use href="#lantern"/></svg>
+        <i class="glint">✦</i><i class="glint right">✦</i>
+        <div class="hero-food"></div>
+        <div class="recipe"></div>
+        <span class="poster-label"></span>
+      </div>
+      <div aria-live="polite">
+        <h2 id="rewardTitle"></h2>
+        <p id="rewardCopy"></p>
+      </div>
+      <p id="rewardInfo"></p>
+      <div class="watch-progress" hidden><div></div></div>
+      <button class="btn main" id="rewardAction"></button>
+    </div>
+  </div>
   <div class="overlay" id="shareOv">
     <div class="card">
       <h2>Xで自慢する</h2>
@@ -374,7 +510,7 @@ button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:poin
 <script>
 "use strict";
 /* ================= data ================= */
-const ING = [
+const CLASSIC = [
   {id:'fishball', name:'魚団子'},
   {id:'lotus',    name:'れんこん'},
   {id:'shrimp',   name:'海老'},
@@ -384,8 +520,20 @@ const ING = [
   {id:'panda',    name:'パンダ'},
   {id:'harusame', name:'春雨'},
 ];
+const SPECIAL = [
+  {id:'bunmoja', name:'ブンモジャ', scale:1.14, catch:'もちもちの主役', copy:'ぷるんと弾む、極太の春雨。', pair:['pork','bokchoy']},
+  {id:'roe', name:'魚卵団子', scale:1, catch:'ぷちぷち食感', copy:'ひと口かじると、魚卵がぷちっ。', pair:['shrimp','kikurage']},
+  {id:'gyoza', name:'海老水餃子', scale:1.14, catch:'海老ぎっしり', copy:'つるんとした皮に、ぷりっと海老。', pair:['bokchoy','lotus']},
+  {id:'egg', name:'半熟味玉', scale:1.02, catch:'黄身とろり', copy:'とろける黄身で、辛さまろやか。', pair:['pork','harusame']},
+  {id:'yuba', name:'湯葉巻き', scale:1.08, catch:'だしをたっぷり', copy:'幾重にも巻いた湯葉から、じゅわっ。', pair:['kikurage','fishball']},
+  {id:'cheese', name:'チーズトッポギ', scale:1.12, catch:'のび〜るチーズ', copy:'もちっとしたお餅の中から、チーズがとろり。', pair:['shrimp','pork']},
+  {id:'coriander', name:'パクチー', scale:1.15, catch:'香りの仕上げ', copy:'ひとつまみで、花椒の香りが際立つ。', pair:['shrimp','harusame']},
+  {id:'bao', name:'小籠包', scale:1.09, catch:'包みたての幸せ', copy:'ふっくらしたひだの中に、あつあつの肉汁。', pair:['lotus','bokchoy']},
+];
+const ING = [...CLASSIC,...SPECIAL];
 const NAME = Object.fromEntries(ING.map(i => [i.id, i.name]));
 const SCALE = {fishball:.95, lotus:1, shrimp:1.05, kikurage:1.05, pork:1.12, bokchoy:1.2, panda:1.02, harusame:1.12};
+for (const i of SPECIAL) SCALE[i.id] = i.scale;
 const $ = (s, r = document) => r.querySelector(s);
 const f1 = n => (+n).toFixed(1);
 const pt = (r, a, cx = 0, cy = 0) => f1(cx + r * Math.cos(a)) + ',' + f1(cy + r * Math.sin(a));
@@ -518,6 +666,58 @@ function buildDefs() {
     }
     s.push(sym('harusame', `<g transform="rotate(-8)">${back}${front}</g>`));
   }
+
+  // 限定具材。棚・ポスター・器・注文票・投稿カードで共用する。
+  const linework = (ink, strokes) => `<g stroke="${ink}" stroke-width="2.7" stroke-linejoin="round" stroke-linecap="round">${strokes}</g>`;
+  const shine = d => `<path d="${d}" fill="none" stroke="#fffdf3" opacity=".9" stroke-width="4" stroke-linecap="round"/>`;
+  // 断面に溝のある極太春雨
+  const noodle = (x,y,r) => `<g transform="translate(${x},${y}) rotate(${r})">
+    <path fill="#edd7aa" d="M-12 -24 Q-12 -34 0 -34 Q12 -34 12 -24 Q5 -1 13 22 Q14 34 2 34 Q-10 35 -11 25 Q-18 1 -12 -24Z"/>
+    <path d="M-6 -19 Q-10 0 -4 24 M5 -19 Q0 0 7 24" fill="none" stroke="#fffbeb" stroke-width="5"/>
+    <path fill="#fff8dc" d="M-12 -24 Q-17 -31 -9 -32 Q-7 -39 0 -35 Q7 -39 10 -32 Q17 -31 12 -24 Q12 -18 4 -19 Q0 -14 -5 -19 Q-14 -17 -12 -24Z"/>
+    <path d="M-3 -26Q1 -28 4 -26" stroke="#d7b377"/></g>`;
+  s.push(sym('bunmoja',linework('#b2824b',noodle(-17,-2,29)+noodle(9,7,35))));
+  // 魚卵を見せた団子
+  const roe = [[0,2],[11,7],[-11,8],[1,15],[-1,-10],[-12,-4],[11,-5],[19,1],[-19,2]].map(([x,y]) =>
+    `<circle cx="${x}" cy="${y}" r="5.8" fill="#ff9531" stroke="#cc441c" stroke-width="1.4"/><circle cx="${x-1.5}" cy="${y-2}" r="1.7" fill="#ffe091" stroke="none"/>`).join('');
+  s.push(sym('roe',linework('#a63e28',`<g transform="rotate(-14)">
+    <path fill="#ffdfb3" d="M-38 -5C-38 -51 38 -51 38 -5L38 5H-38Z"/>
+    <path fill="none" d="M-27 -19Q-15 -38 12 -31 M-10 -16Q9 -32 30 -19" stroke="#f47057" stroke-width="7"/>
+    <ellipse cy="5" rx="39" ry="33" fill="#fff1cd"/><ellipse cy="4" rx="26" ry="22" fill="#c64721"/>
+    ${roe}${shine('M-29 -4Q-25 -12 -13 -16')}</g>`)));
+  // 海老の透ける三日月形の水餃子
+  s.push(sym('gyoza',linework('#ae6840',`<g transform="rotate(-15)">
+    <path fill="#ffe5bf" d="M-44 13 Q-44 -7 -35 -11 Q-34 -25 -23 -22 Q-15 -34 -6 -28 Q3 -37 13 -27 Q26 -30 29 -18 Q41 -16 39 -6 Q49 2 44 15 Q39 29 21 24 Q2 21 -18 27 Q-41 34 -44 13Z"/>
+    <path fill="#fff7e6" d="M-40 15 C-31 -21 26 -27 42 14 Q43 24 27 22 Q4 18 -23 25 Q-41 29 -40 15Z"/>
+    <path fill="#ffa18a" stroke="#ec8066" d="M-25 13 C-19 -4 17 -10 24 10 Q20 16 11 14 Q-17 19 -25 13Z"/>
+    <path d="M-10 3L-6 10 M6 1L8 8" stroke="#ffeada" stroke-width="4"/>
+    <path d="M-35 -11Q-25 -10 -26 0 M-23 -22Q-12 -17 -14 -8 M-6 -28L-2 -11 M13 -27L12 -10 M29 -18L26 -5" fill="none"/>
+    ${shine('M-31 9Q-27 0 -13 -4')}</g>`)));
+  s.push(sym('egg',linework('#9f502a',`<g transform="rotate(24)">
+    <path fill="#c7763e" d="M-35 6C-35 -21 -17 -42 0 -42C18 -42 35 -21 35 6A35 37 0 1 1 -35 6Z"/>
+    <path fill="#fff8db" stroke="#dc9651" d="M-32 3C-32 -20 -15 -39 0 -39C15 -39 32 -20 32 3A32 33 0 1 1 -32 3Z"/>
+    <circle cy="7" r="21" fill="#ffb71a" stroke="#ea8015"/><path d="M-16 9Q-5 14 0 6Q5 -4 15 0Q21 14 6 22Q-12 28 -16 9Z" fill="#ff7710" stroke="none"/>
+    ${shine('M-13 2Q-10 -5 -3 -6')}<circle r="2.7" cx="5" cy="12" fill="#ffe473" stroke="none"/></g>`)));
+  s.push(sym('yuba',linework('#9d5223',`<g transform="rotate(-32)">
+    <path d="M-29 -25Q-48 -21 -42 2Q-43 9 -38 12Q-39 22 -26 24L27 24L30 -24L24 -27L11 -25L-2 -27L-18 -24Z" fill="#e89b3f"/>
+    <path d="M-38 -12Q-32 -18 -21 -14L-12 -16L-5 -12L18 -16M-38 3L-30 0L-18 2L-12 0L-1 3L13 -1M-32 14Q-24 11 -18 14L-8 11L-4 15L14 13" fill="none" stroke="#ffdf89" stroke-width="5"/>
+    <path d="M-38 8L-28 6L-17 8M-24 -4L-8 -6L2 -4 M-7 18L7 18" fill="none" stroke="#b86727"/>
+    <ellipse cx="27" rx="17" ry="25" fill="#ffe2a1"/><path d="M31 -18Q16 -22 16 2C16 25 39 25 38 -1C37 -17 23 -18 23 0Q23 12 31 8Q34 6 30 -3" fill="none"/></g>`)));
+  s.push(sym('cheese',linework('#a64422',`<g transform="rotate(25)">
+    <rect x="-33" y="-26" width="25" height="66" rx="12" fill="#ed632e"/>
+    <path d="M-4 -28 Q-6 -40 9 -40Q22 -39 22 -28V19H-4Z" fill="#ff8344"/>
+    <ellipse cx="9" cy="18" rx="13" ry="10" fill="#ffebba"/>
+    <path d="M1 17Q7 9 17 15Q20 21 16 24L14 42Q11 48 8 42L7 29Q5 24 2 27Q-3 26 1 17Z" fill="#ffcf33" stroke="#cf781e"/>
+    ${shine('M-26 -16V8 M3 -29V-8')}
+    <path stroke="#fff1bc" stroke-width="3.6" d="M-18 15l4 2 M11 -23l4 -2M10 -15l1 3M-15 -8l-2 3"/></g>`)));
+  const leaf = (x,y,r,fill) => `<g transform="translate(${x} ${y}) rotate(${r})"><path fill="${fill}" d="M0 4C-28 4 -25 -20 -13 -15Q-15 -26 -5 -23Q-3 -37 6 -30Q15 -31 13 -18Q24 -21 21 -12Q22 -1 0 4Z"/><path d="M0 1V-19M0 -3L-11 -10M0 -5L13 -13" fill="none" stroke="#c0dd69"/></g>`;
+  s.push(sym('coriander',linework('#337336',`<path d="M-9 41Q9 9 9 -14M-5 39Q3 18 -19 1 M-5 38Q7 22 24 16" fill="none" stroke-width="6"/>
+    <path d="M-9 41Q9 9 9 -14M-5 39Q3 18 -19 1 M-5 38Q7 22 24 16" fill="none" stroke="#b4d24a" stroke-width="2.6"/>
+    ${leaf(7,-10,15,'#5eac3d')}${leaf(-11,8,-52,'#87c84c')}${leaf(12,20,56,'#449c48')}`)));
+  s.push(sym('bao',linework('#ad6938',`<path d="M-41 11Q-43 -6 -20 -22L-12 -28Q-16 -37 -7 -36Q0 -42 6 -36Q15 -37 12 -28L22 -21Q47 -5 41 15Q36 36 0 37Q-36 36 -41 11Z" fill="#ffe2ac"/>
+    <path d="M-38 9Q-38 -3 -18 -20L-9 -25L10 -25Q31 -12 36 3Q25 26 -9 24Q-30 24 -38 9Z" fill="#fff4da" stroke="none"/>
+    <path d="M-12 -28Q0 -22 12 -28 M-9 -24Q-28 -11 -27 4M-5 -23Q-16 -11 -12 8M1 -23Q-4 -8 4 8M6 -23Q13 -16 19 5M11 -24Q26 -16 31 -2" fill="none" stroke="#cf8e53"/>
+    <path d="M-4 -32Q0 -29 5 -32" stroke-width="4"/>${shine('M-30 11Q-26 16 -19 17')}`)));
 
   // --- deco ---
   s.push(`<symbol id="lantern" viewBox="0 0 24 46">
@@ -704,17 +904,227 @@ class Bowl {
 }
 
 /* ================= shelf ================= */
-function buildShelf(el, onPick) {
+const STOCK_KEY = 'malatang-special-v1';
+function readStock() {
+  try {
+    const ids = JSON.parse(localStorage.getItem(STOCK_KEY) || '[]');
+    if (Array.isArray(ids)) return SPECIAL.filter(i => ids.includes(i.id)).map(i => i.id);
+  } catch {}
+  return [];
+}
+const stock = new Set(readStock());
+const lockIcon = '<i class="lock-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d="M5 9V7a5 5 0 0 1 10 0v2" fill="none" stroke="currentColor" stroke-width="2.5"/><rect x="2" y="8" width="16" height="11" rx="3" fill="currentColor"/><path d="M10 12v3" stroke="#922622" stroke-linecap="round" stroke-width="2.5"/></svg></i>';
+let specialsVisible = false;
+function buildShelf(el, foods, onPick) {
   const pos = [[30, 42, -12], [60, 34, 8], [90, 44, 20]];
-  el.innerHTML = ING.map(i => `<button class="cell" data-id="${i.id}" aria-label="${i.name}を入れる">
-      <svg viewBox="0 0 120 76">${pos.map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><use href="#f-${i.id}" x="-24" y="-24" width="48" height="48"/></g>`).join('')}</svg>
-      <span>${i.name}</span></button>`).join('');
-  el.addEventListener('click', e => {
+  el.innerHTML = foods.map(i => {
+    const locked = i.pair && !stock.has(i.id);
+    const picture = i.pair ? ICON(i.id) : `<svg viewBox="0 0 120 76">${pos.map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><use href="#f-${i.id}" x="-24" y="-24" width="48" height="48"/></g>`).join('')}</svg>`;
+    return `<button class="cell${i.pair ? ' special-item' : ''}${locked ? ' locked' : ''}" data-id="${i.id}" aria-label="${i.name}${locked ? 'の解放方法を見る' : 'を入れる'}">${picture}<span>${i.name}</span>${locked ? lockIcon : ''}</button>`;
+  }).join('');
+  el.onclick = e => {
     const c = e.target.closest('.cell'); if (!c) return;
-    c.classList.remove('pop'); void c.offsetWidth; c.classList.add('pop'); setTimeout(() => c.classList.remove('pop'), 120);
+    c.classList.add('pop'); setTimeout(() => c.classList.remove('pop'), 120);
     onPick(c.dataset.id);
+  };
+}
+function renderFree(special = specialsVisible) {
+  specialsVisible = special;
+  const shelf = $('#freeShelf');
+  $('#classicTab').setAttribute('aria-pressed', !special);
+  $('#specialTab').setAttribute('aria-pressed', special);
+  shelf.classList.toggle('special', special);
+  $('#titleStock').textContent = $('#freeStock').textContent = stock.size + '/' + SPECIAL.length;
+  const all = stock.size === SPECIAL.length;
+  $('#shelfHint').textContent = special ? (all ? '全品そろいました！　好きなだけどうぞ' : '広告を見て限定具材をゲット！')
+    : 'タップで追加　・　器の具材はドラッグで移動';
+  if (!$('#specialLink .mini-food').childElementCount) $('#specialLink .mini-food').innerHTML = [SPECIAL[0],SPECIAL[1],SPECIAL[7]].map(i => ICON(i.id)).join('');
+  $('#stockLinkText').textContent = all ? '限定具材を使う ' : '限定具材を集める ';
+  buildShelf(shelf, special ? SPECIAL : CLASSIC, id => {
+    if (!freeBowl.interactive || reward) return;
+    if (special && !stock.has(id)) openReward(SPECIAL.find(i => i.id === id));
+    else freeBowl.add(id);
   });
 }
+
+/* ================= voluntary rewarded ads ================= */
+// Set only on an approved H5 site with privacy/consent requirements met.
+// Empty means house promos only. No Google ad script, tracking, or ad requests.
+const H5_CLIENT = '';
+const CM_MS = 6000;
+const popup = $('#rewardOv'), action = $('#rewardAction'), quit = $('#rewardClose');
+const poster = $('.poster',popup), bar = $('.watch-progress',popup);
+let reward = null, h5Ready = false;
+if (/^ca-pub-\d{16}$/.test(H5_CLIENT) && location.protocol === 'https:') {
+  const script = document.createElement('script');
+  script.async = true;
+  script.crossOrigin = 'anonymous';
+  script.dataset.adClient = H5_CLIENT;
+  script.src = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + H5_CLIENT;
+  window.adsbygoogle = window.adsbygoogle || [];
+  window.adsbygoogle.push({sound:'off',preloadAdBreaks:'on',onReady:()=>{ h5Ready = true; }});
+  document.head.appendChild(script);
+}
+function rewardText(tag, sticker, title, line, note) {
+  $('#rewardLabel').textContent = tag;
+  $('.poster-label',poster).textContent = sticker;
+  $('#rewardTitle').textContent = title;
+  $('#rewardCopy').textContent = line;
+  $('#rewardInfo').textContent = note;
+}
+function setAction(text, fn) {
+  action.hidden = !fn;
+  action.textContent = text;
+  action.onclick = fn;
+}
+function closeReward() {
+  if (!reward || reward.stage === 'ad') return;
+  const id = reward.food.id;
+  cancelAnimationFrame(reward.anim);
+  clearTimeout(reward.timeout);
+  reward = null;
+  action.onclick = null;
+  popup.classList.remove('show','playing','won');
+  poster.classList.remove('pair');
+  freeScreen.inert = false;
+  $('#freeShelf [data-id="'+id+'"]')?.focus({preventScroll:true});
+}
+function award(r) {
+  if (reward !== r || r.stage === 'won') return;
+  r.stage = 'won';
+  clearTimeout(r.timeout);
+  const food = r.food;
+  for (const id of readStock()) stock.add(id);
+  stock.add(food.id);
+  let saved = false;
+  try {
+    localStorage.setItem(STOCK_KEY, JSON.stringify([...stock]));
+    saved = true;
+  } catch {}
+  renderFree(true);
+  popup.classList.remove('playing');
+  popup.classList.add('won');
+  poster.classList.remove('pair');
+  bar.hidden = true;
+  quit.hidden = false;
+  quit.textContent = '棚に戻る';
+  rewardText('限定具材　'+stock.size+' / '+SPECIAL.length, '仕入れ完了！', food.name,
+    '何個でも盛り付けられます。', saved ? 'このブラウザに保存しました' : '保存できないため、今回はこの画面でのみ使えます');
+  setAction('一つ盛り付ける', () => {
+    if (reward !== r) return;
+    closeReward(); freeBowl.add(food.id);
+  });
+  action.focus({preventScroll:true});
+}
+function playHouse(r) {
+  if (reward !== r || r.stage !== 'offer') return;
+  const food = r.food;
+  r.stage = 'cm';
+  popup.classList.add('playing');
+  setAction('',null);
+  quit.textContent = '中止する';
+  quit.focus({preventScroll:true});
+  rewardText('麻辣湯小店　店内CM', food.catch, food.name, food.copy, '');
+  bar.hidden = false;
+  bar.firstElementChild.style.transform = 'scaleX(0)';
+  let elapsed = 0, second = -1;
+  r.last = performance.now();
+  const frame = now => {
+    if (reward !== r || r.stage !== 'cm') return;
+    if (!document.hidden && r.last !== null) elapsed += Math.min(250,Math.max(0,now-r.last));
+    r.last = now;
+    if (elapsed >= CM_MS) { award(r); return; }
+    bar.firstElementChild.style.transform = 'scaleX('+(elapsed/CM_MS)+')';
+    const left = Math.ceil((CM_MS-elapsed)/1000);
+    if (second !== left) {
+      second = left;
+      $('#rewardInfo').textContent = 'あと'+left+'秒で「'+food.name+'」を解放';
+      if (left <= 3) {
+        poster.classList.add('pair');
+        $('#rewardCopy').textContent = food.pair.map(id=>NAME[id]).join('と')+'を合わせて、召し上がれ。';
+      }
+    }
+    r.anim = requestAnimationFrame(frame);
+  };
+  r.anim = requestAnimationFrame(frame);
+}
+document.addEventListener('visibilitychange', () => {
+  if (reward?.stage === 'cm') reward.last = null;
+});
+function houseOffer(r) {
+  if (reward !== r) return;
+  clearTimeout(r.timeout);
+  r.stage = 'offer';
+  const food = r.food;
+  quit.hidden = false;
+  quit.textContent = '閉じる';
+  rewardText('限定具材　'+stock.size+' / '+SPECIAL.length, food.catch, food.name,
+    '6秒の店内CMを最後まで見ると解放！', 'このブラウザで何度でも使えます');
+  setAction('▶　店内CMを見る（6秒）', () => playHouse(r));
+}
+function requestRewardAd(r) {
+  const food = r.food;
+  r.stage = 'loading';
+  setAction('',null);
+  rewardText('限定具材',food.catch,food.name,'広告を準備しています…','');
+  const fallback = () => {
+    if (reward === r && ['loading','ready','starting'].includes(r.stage)) houseOffer(r);
+  };
+  r.timeout = setTimeout(fallback,3500);
+  try {
+    window.adsbygoogle.push({
+      type: 'reward', name:'unlock-'+food.id,
+      beforeReward(showAd) {
+        if (reward !== r || r.stage !== 'loading') return;
+        clearTimeout(r.timeout);
+        r.stage = 'ready';
+        rewardText('限定具材',food.catch,food.name,'広告を最後まで見ると解放！','このブラウザで何度でも使えます');
+        setAction('▶　広告を見る', () => {
+          if (reward !== r || r.stage !== 'ready') return;
+          r.stage = 'starting';
+          setAction('',null);
+          r.timeout = setTimeout(fallback,8000);
+          try { showAd(); } catch { fallback(); }
+        });
+      },
+      beforeAd() {
+        if (reward !== r || r.stage !== 'starting') return;
+        clearTimeout(r.timeout);
+        r.stage = 'ad'; quit.hidden = true;
+      },
+      adViewed() {
+        if (reward === r && r.stage === 'ad') award(r);
+      },
+      adDismissed() {
+        if (reward === r && r.stage === 'ad') r.stage = 'dismissed';
+      },
+      adBreakDone() {
+        if (reward !== r || r.stage === 'won') return;
+        if (r.stage === 'ad' || r.stage === 'dismissed') {
+          r.stage = 'dismissed'; closeReward();
+        } else fallback();
+      }
+    });
+  } catch { fallback(); }
+}
+function openReward(food) {
+  if (reward || !food || stock.has(food.id)) return;
+  const r = reward = {food};
+  $('.hero-food',poster).innerHTML = ICON(food.id);
+  $('.recipe',poster).innerHTML = ICON(food.pair[0])+'<b>＋</b>'+ICON(food.pair[1]);
+  bar.hidden = true;
+  quit.hidden = false; quit.textContent = '閉じる';
+  freeScreen.inert = true;
+  popup.classList.add('show');
+  $('.reward-card',popup).scrollTop = 0;
+  if (h5Ready) requestRewardAd(r);
+  else houseOffer(r);
+  quit.focus({preventScroll:true});
+}
+quit.onclick = closeReward;
+document.addEventListener('keydown', e => {
+  if (reward && e.key === 'Escape') closeReward();
+});
 
 /* ================= screens ================= */
 function show(id) {
@@ -740,10 +1150,17 @@ const freeBowl = new Bowl($('#freeBowl'), {
   onTap: (it, b) => { b.ripple(it.u, it.v + .04); const i = it.el.firstElementChild; i.classList.remove('drop', 'wob'); void i.offsetWidth; i.classList.add('wob'); },
   onChange: b => { $('#freeUndo').disabled = !b.items.length; },
 });
-buildShelf($('#freeShelf'), id => freeBowl.add(id));
+renderFree(false);
+$('#classicTab').onclick = () => renderFree(false);
+$('#specialTab').onclick = () => renderFree(true);
+$('#specialLink').onclick = () => {
+  show('sc-free');
+  $('#freeBack').onclick();
+  renderFree(true);
+};
 $('#freeUndo').onclick = () => freeBowl.removeLast();
-$('#freeDone').onclick = () => { freeScreen.classList.add('done'); freeBowl.interactive = false; freeBowl.el.classList.add('hot'); };
-$('#freeBack').onclick = () => { freeScreen.classList.remove('done'); freeBowl.interactive = true; freeBowl.el.classList.remove('hot'); };
+$('#freeDone').onclick = () => { freeScreen.classList.add('done'); $('.bottom',freeScreen).inert = true; freeBowl.interactive = false; freeBowl.el.classList.add('hot'); };
+$('#freeBack').onclick = () => { freeScreen.classList.remove('done'); $('.bottom',freeScreen).inert = false; freeBowl.interactive = true; freeBowl.el.classList.remove('hot'); };
 $('#freeNew').onclick = () => { $('#freeBack').onclick(); freeBowl.clear(); };
 
 /* --- order mode --- */
@@ -753,13 +1170,21 @@ const orderBowl = new Bowl($('#orderBowl'), {
   onTap: (it, b) => { if (O.running && !O.lock) b.remove(it); else b.ripple(it.u, it.v); },
   onChange: () => renderTicket(),
 });
-buildShelf($('#orderShelf'), id => { if (O.running && !O.lock) orderBowl.add(id); });
+// Keep eight large targets for the whole shift. Only stocked foods enter orders.
+function stockForShift() {
+  const bonus = shuffle(SPECIAL.filter(i => stock.has(i.id))).slice(0,4);
+  O.menu = CLASSIC.slice();
+  const slots = shuffle(CLASSIC.map((_, n) => n));
+  bonus.forEach((food,n) => { O.menu[slots[n]] = food; });
+  $('#orderStock').textContent = bonus.length ? '仕入れた限定具材も注文に登場します' : '限定具材は「自由に盛り付け」で解放できます';
+  buildShelf($('#orderShelf'), O.menu, id => { if (O.running && !O.lock) orderBowl.add(id); });
+}
 $('#orderUndo').onclick = () => { if (O.running && !O.lock) orderBowl.removeLast(); };
 
 const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 function makeOrder(idx) {
   const kinds = idx < 2 ? 2 : idx < 5 ? 3 : (Math.random() < .5 ? 3 : 4);
-  const ids = shuffle(ING.map(i => i.id)).slice(0, kinds);
+  const ids = shuffle(O.menu.map(i => i.id)).slice(0, kinds);
   const items = ids.map(id => ({id, n: 1 + (Math.random() < .45 ? 1 : 0) + (idx >= 4 && Math.random() < .15 ? 1 : 0)}));
   if (idx < 2 && items[0].n + items[1].n > 3) items[1].n = 1;
   return items;
@@ -789,7 +1214,7 @@ function renderTicket(isNew) {
   const have = orderBowl.counts();
   tk.innerHTML = '<div class="tk-t">注文</div><div class="tk-items">' + c.order.map(o => {
     const h = have[o.id] || 0;
-    return `<div class="tk-it${h === o.n ? ' done' : ''}${h > o.n ? ' over' : ''}">${ICON(o.id)}<b>×${o.n}</b><em>${NAME[o.id]}</em><span class="ok">✓</span></div>`;
+    return `<div class="tk-it${NAME[o.id].length >= 5 ? ' long' : ''}${h === o.n ? ' done' : ''}${h > o.n ? ' over' : ''}">${ICON(o.id)}<b>×${o.n}</b><em>${NAME[o.id]}</em><span class="ok">✓</span></div>`;
   }).join('') + '</div>';
   if (isNew) { tk.classList.remove('new'); void tk.offsetWidth; tk.classList.add('new'); }
 }
@@ -800,6 +1225,7 @@ function toast(lines, good) {
 }
 function serve() {
   if (!O.running || O.lock) return;
+  if (performance.now() >= O.end) { finish(); return; }
   const have = orderBowl.counts(), ord = O.queue[0].order;
   if (!orderBowl.items.length) { toast(['器が空っぽです']); return; }
   const msgs = [];
@@ -824,8 +1250,8 @@ function serve() {
   p.style.left = (fr.left - ar.left + fr.width * .55) + 'px'; p.style.top = (fr.top - ar.top) + 'px';
   $('#sc-order').appendChild(p); setTimeout(() => p.remove(), 950);
   orderBowl.el.classList.add('serve');
-  setTimeout(() => { const f = $('#front'); f && f.classList.add('leave'); }, 550);
-  setTimeout(() => {
+  O.leaveT = setTimeout(() => { const f = $('#front'); f && f.classList.add('leave'); }, 550);
+  O.advanceT = setTimeout(() => {
     O.queue.shift(); O.queue.push(newCustomer());
     orderBowl.clear();
     orderBowl.el.classList.remove('serve'); void orderBowl.el.offsetWidth; orderBowl.el.classList.add('fresh');
@@ -849,6 +1275,7 @@ function setUiRunning(on) {
 }
 function prepOrder() {
   stopOrder();
+  stockForShift();
   O.served = 0; O.spawned = 0; O.queue = []; O.lock = false;
   for (let i = 0; i < 3; i++) O.queue.push(newCustomer());
   $('#servedN').textContent = '0'; $('#timeTxt').textContent = '01:00'; $('#timer').classList.remove('hurry');
@@ -863,7 +1290,7 @@ function startOrder() {
   setUiRunning(true); tick();
   O.timer = setInterval(tick, 100);
 }
-function stopOrder() { O.running = false; clearInterval(O.timer); clearTimeout(O.finT); }
+function stopOrder() { O.running = false; clearInterval(O.timer); clearTimeout(O.finT); clearTimeout(O.leaveT); clearTimeout(O.advanceT); clearTimeout(O.moodT); }
 function finish() {
   if (!O.running) return;
   stopOrder(); setUiRunning(false);
@@ -884,7 +1311,7 @@ $('#retryBtn').onclick = startOrder;
 
 /* --- navigation --- */
 document.querySelectorAll('.mode').forEach(b => b.onclick = () => {
-  if (b.dataset.go === 'free') { show('sc-free'); }
+  if (b.dataset.go === 'free') { renderFree(false); show('sc-free'); }
   else { prepOrder(); $('#openOv').classList.add('show'); show('sc-order'); }
 });
 document.addEventListener('click', e => {
@@ -944,7 +1371,10 @@ async function makeCard(kind) {
   if (kind === 'free') {
     txt('わたしの一杯、できあがり！', W / 2, 1000, 62, '#a3262a');
     const lt = listText(items) || 'スープだけの潔い一杯';
-    txt(lt, W / 2, 1068, fit(lt, 36, W - 180, 700), '#4a2b1d', 700);
+    const words = lt.split('・');
+    const lines = words.length > 6 ? [words.slice(0,Math.ceil(words.length/2)).join('・'),words.slice(Math.ceil(words.length/2)).join('・')] : [lt];
+    const size = Math.min(...lines.map(line => fit(line,34,W-172,700)));
+    lines.forEach((line,n) => txt(line,W/2,lines.length===1 ? 1068 : 1059+n*36,size,'#4a2b1d',700));
   } else {
     g.font = `900 64px ${FONT}`; const a = '60秒で', b = `${O.served}杯`, c = '提供！';
     const wa = g.measureText(a).width; g.font = `900 120px ${FONT}`; const wb = g.measureText(b).width; g.font = `900 64px ${FONT}`; const wc = g.measureText(c).width;
@@ -960,8 +1390,10 @@ async function makeCard(kind) {
 }
 async function openShare(kind) {
   const items = kind === 'free' ? freeBowl.items : [];
-  let text = kind === 'free'
-    ? `麻辣湯小店で、わたしだけの一杯を盛り付けたよ🍜\n${listText(items) || 'スープだけの潔い一杯'}\n#麻辣湯小店`
+  const full = listText(items);
+  const summary = full.length > 92 ? full.split('・').slice(-6).join('・')+' ほか、全'+full.split('・').length+'種類' : full;
+  const text = kind === 'free'
+    ? `麻辣湯小店で、わたしだけの一杯を盛り付けたよ🍜\n${summary || 'スープだけの潔い一杯'}\n#麻辣湯小店`
     : `麻辣湯小店の注文チャレンジで、60秒に${O.served}杯提供しました！🍜🔥\n自己ベスト${bestScore}杯。あなたは何杯いける？\n#麻辣湯小店`;
   SH.text = text; SH.url = shareUrl(); SH.blob = null;
   $('#shText').textContent = text + (SH.url ? '\n' + SH.url : '');
